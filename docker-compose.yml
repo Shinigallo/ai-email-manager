@@ -1,0 +1,55 @@
+version: '3.8'
+
+services:
+  ai-email-manager:
+    build: .
+    container_name: ai-email-manager
+    restart: unless-stopped
+    
+    volumes:
+      # Configuration (email accounts)
+      - ./config:/app/config:ro
+      # Logs directory
+      - ./logs:/app/logs
+      # Optional: shared memory for better AI performance
+      - /tmp:/tmp
+    
+    environment:
+      - PYTHONUNBUFFERED=1
+      - CONFIG_PATH=/app/config/email_accounts.json
+      - LOG_PATH=/app/logs
+      
+    # Network mode host to access local Ollama
+    network_mode: "host"
+    
+    # Health check
+    healthcheck:
+      test: ["CMD", "python", "-c", "import requests; requests.get('http://localhost:11434/api/tags', timeout=5)"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 10s
+      
+    # Resource limits
+    deploy:
+      resources:
+        limits:
+          memory: 512M
+          cpus: '0.5'
+        reservations:
+          memory: 256M
+          cpus: '0.2'
+
+  # Optional: Web UI for monitoring (future feature)
+  # email-ui:
+  #   image: nginx:alpine
+  #   ports:
+  #     - "8080:80"
+  #   volumes:
+  #     - ./web:/usr/share/nginx/html:ro
+  #   depends_on:
+  #     - ai-email-manager
+
+volumes:
+  email-logs:
+    driver: local

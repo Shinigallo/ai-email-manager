@@ -1,0 +1,53 @@
+{
+  "accounts": [
+    {
+      "name": "Gmail Example",
+      "email": "your-email@gmail.com",
+      "password": "your-16-char-app-password",
+      "imap_server": "imap.gmail.com",
+      "imap_port": 993,
+      "folders": ["INBOX"]
+    },
+    {
+      "name": "Outlook Example", 
+      "email": "your-email@outlook.com",
+      "password": "your-app-password",
+      "imap_server": "outlook.office365.com",
+      "imap_port": 993,
+      "folders": ["INBOX"]
+    }
+  ],
+  "ai_settings": {
+    "model": "qwen2.5-coder:7b",
+    "ollama_url": "http://localhost:11434",
+    "temperature": 0.2,
+    "scan_hours": [8, 14, 20],
+    "max_emails_per_scan": 50,
+    "days_to_scan": 1
+  },
+  "classification": {
+    "important_keywords": [
+      "fattura", "invoice", "contratto", "contract", 
+      "urgent", "importante", "scadenza", "deadline",
+      "conferma", "confirmation", "payment", "pagamento",
+      "bank", "banca", "security alert", "allerta sicurezza"
+    ],
+    "spam_indicators": [
+      "viagra", "casino", "lottery", "winner", 
+      "congratulations", "click here", "limited time",
+      "act now", "free money", "earn $$$"
+    ]
+  },
+  "notification": {
+    "enabled": true,
+    "telegram_chat_id": "323785285",
+    "min_importance_level": "IMPORTANT",
+    "daily_summary": true,
+    "summary_time": "20:00"
+  },
+  "logging": {
+    "level": "INFO",
+    "max_log_files": 30,
+    "detailed_ai_decisions": true
+  }
+}
